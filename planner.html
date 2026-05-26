@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>旅行行程規劃小工具</title>
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+
+    <div class="app">
+        <header class="header">
+            <h1 id="plannerTitle">旅行行程規劃</h1>
+            <p>安排每天要去哪裡、幾點去、備註和地圖連結</p>
+            <button class="back-btn" onclick="goHome()">回首頁</button>
+            <button class="back-btn" onclick="goBuyPage()">必買清單</button>
+        </header>
+
+        
+
+        <section class="list-card">
+            <div class="list-title">
+                <h2>每日行程</h2>
+                <button class="clear-btn" onclick="clearAllTrips()">清空全部</button>
+            </div>
+
+            <div id="tripList"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

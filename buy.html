@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>必買清單</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <header class="header">
+            <h1 id="buyTitle">必買清單</h1>
+            <p>把想買的東西、圖片和備註整理在這裡</p>
+
+            <button class="back-btn" onclick="goPlanner()">回行程頁</button>
+            <button class="back-btn" onclick="goHome()">回首頁</button>
+        </header>
+
+        <section class="form-card">
+            <div class="list-title">
+                <h2>新增必買物品</h2>
+                <button class="add-travel-btn" onclick="showBuyForm()">＋ 新增</button>
+            </div>
+
+            <div id="buyForm" class="buy-form-hidden">
+                <div class="form-row">
+                    <label>物品名稱 <span>*</span></label>
+                    <input type="text" id="buyName" placeholder="例如：面膜、零食、衣服、保養品">
+                </div>
+
+                <div class="form-row">
+                    <label>分類</label>
+                    <select id="buyCategory">
+                        <option value="保養">保養</option>
+                        <option value="美妝">美妝</option>
+                        <option value="零食">零食</option>
+                        <option value="衣服">衣服</option>
+                        <option value="伴手禮">伴手禮</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>圖片</label>
+                    <input type="file" id="buyImage" accept="image/*">
+                </div>
+
+                <div class="form-row">
+                    <label>備註</label>
+                    <textarea id="buyNote" placeholder="例如：Olive Young 買、朋友推薦、看到要買"></textarea>
+                </div>
+
+                <div class="button-row">
+                    <button class="main-btn" onclick="addBuyItem()">新增必買物品</button>
+                    <button class="cancel-btn" onclick="hideBuyForm()">取消</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="list-card">
+            <div class="list-title">
+                <h2>我的必買清單</h2>
+                <button class="clear-btn" onclick="clearBuyItems()">清空全部</button>
+            </div>
+
+            <div id="buyList"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

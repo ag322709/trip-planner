@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>旅行規劃首頁</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <header class="header">
+            <h1>旅行規劃小工具</h1>
+            <p>選擇一趟旅行，開始安排行程</p>
+        </header>
+
+        <section class="list-card">
+            <div class="home-title">
+                <h2>我的旅行</h2>
+                <button class="add-travel-btn" onclick="showTravelForm()">＋ 新增旅行</button>
+            </div>
+
+            <div id="travelList"></div>
+        </section>
+
+        <section id="travelForm" class="form-card travel-form-hidden">
+            <h2>新增旅行</h2>
+
+            <div class="form-row">
+                <label>旅行名稱 <span>*</span></label>
+                <input type="text" id="newTripName" placeholder="例如：韓國、日本、東京自由行">
+            </div>
+
+            <div class="date-row">
+                <div class="form-row">
+                    <label>開始日期 <span>*</span></label>
+                    <input type="date" id="newStartDate">
+                </div>
+
+                <div class="form-row">
+                    <label>結束日期 <span>*</span></label>
+                    <input type="date" id="newEndDate">
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button class="main-btn" onclick="createTravel()">建立旅行</button>
+                <button class="cancel-btn" onclick="hideTravelForm()">取消</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

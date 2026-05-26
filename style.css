@@ -1,0 +1,745 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+    background: #edf3fb;
+    color: #1f2937;
+}
+
+.app {
+    max-width: 960px;
+    margin: 36px auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+    .header h1 {
+        margin-bottom: 8px;
+        color: #1e3a5f;
+    }
+
+    .header p {
+        margin: 0;
+        color: #64748b;
+    }
+
+/* =========================
+   共用卡片
+========================= */
+
+.form-card,
+.list-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(30, 58, 95, 0.12);
+}
+
+h2 {
+    margin-top: 0;
+    color: #1e3a5f;
+}
+
+.form-row {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #334155;
+}
+
+    label span {
+        color: #ef4444;
+    }
+
+small {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #ffffff;
+}
+
+textarea {
+    min-height: 82px;
+    resize: vertical;
+}
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+/* =========================
+   共用按鈕
+========================= */
+
+.main-btn {
+    width: 100%;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+    .main-btn:hover {
+        background: #2563eb;
+    }
+
+.cancel-btn {
+    background: #e5e7eb;
+    color: #374151;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+    .cancel-btn:hover {
+        background: #d1d5db;
+    }
+
+.button-row {
+    display: flex;
+    gap: 10px;
+}
+
+    .button-row .main-btn {
+        flex: 1;
+    }
+
+.clear-btn {
+    background: #f1f5f9;
+    color: #475569;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+    .clear-btn:hover {
+        background: #e2e8f0;
+    }
+
+.back-btn {
+    margin-top: 14px;
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+    .back-btn:hover {
+        background: #cbd5e1;
+    }
+
+.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 24px;
+}
+
+.no-data {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 8px 0 14px;
+}
+
+/* =========================
+   首頁
+========================= */
+
+.home-title,
+.list-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.add-travel-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+    .add-travel-btn:hover {
+        background: #2563eb;
+    }
+
+.travel-form-hidden,
+.buy-form-hidden {
+    display: none;
+}
+
+.date-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.travel-card {
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    border-left: 6px solid #3b82f6;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    transition: 0.2s;
+}
+
+    .travel-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(30, 58, 95, 0.15);
+        background: #eff6ff;
+    }
+
+.travel-name {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e3a5f;
+    margin-bottom: 8px;
+}
+
+.travel-date {
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.travel-hint {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.travel-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.enter-travel-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+    .enter-travel-btn:hover {
+        background: #2563eb;
+    }
+
+.delete-travel-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+    .delete-travel-btn:hover {
+        background: #fecaca;
+    }
+
+/* =========================
+   每日行程
+========================= */
+
+.day-block {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.day-toggle {
+    width: 100%;
+    text-align: left;
+    background: #eff6ff;
+    color: #1e3a5f;
+    border: 1px solid #bfdbfe;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+    .day-toggle:hover {
+        background: #dbeafe;
+    }
+
+.show-add-form-btn {
+    width: 100%;
+    background: #f8fbff;
+    color: #2563eb;
+    border: 1px dashed #93c5fd;
+    padding: 11px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+    .show-add-form-btn:hover {
+        background: #eff6ff;
+    }
+
+.day-add-form {
+    background: #f8fbff;
+    border: 1px dashed #bfdbfe;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+    .day-add-form h4 {
+        margin: 0 0 14px;
+        color: #1e3a5f;
+    }
+
+.day-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.day-add-button-row {
+    display: flex;
+    gap: 10px;
+}
+
+    .day-add-button-row .main-btn {
+        flex: 1;
+    }
+
+/* =========================
+   行程卡片
+========================= */
+
+.trip-item {
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+/* 這個是最重要的：左邊行程，右邊按鈕，同一行 */
+.trip-main-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.trip-main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.trip-time {
+    font-weight: bold;
+    color: #2563eb;
+    margin-bottom: 6px;
+}
+
+.no-time {
+    color: #94a3b8;
+}
+
+.trip-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1f2937;
+    margin-bottom: 6px;
+}
+
+.category-tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 13px;
+    margin-right: 8px;
+}
+
+.trip-place,
+.trip-note {
+    color: #475569;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.trip-note {
+    white-space: pre-wrap;
+}
+
+.note-link {
+    color: #2563eb;
+    text-decoration: underline;
+    word-break: break-all;
+}
+
+    .note-link:hover {
+        color: #1d4ed8;
+    }
+
+/* 右邊按鈕區，一定同一行 */
+.trip-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    margin-top: 0;
+}
+
+    .trip-actions button,
+    .trip-actions a {
+        white-space: nowrap;
+    }
+
+.map-link,
+.show-quick-link-btn,
+.edit-btn,
+.delete-btn {
+    border: none;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    line-height: 1.5;
+}
+
+.map-link {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+    .map-link:hover {
+        background: #bfdbfe;
+    }
+
+.show-quick-link-btn {
+    background: #f8fbff;
+    color: #2563eb;
+    border: 1px dashed #93c5fd;
+}
+
+    .show-quick-link-btn:hover {
+        background: #eff6ff;
+    }
+
+.edit-btn {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+    .edit-btn:hover {
+        background: #bae6fd;
+    }
+
+.delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+    .delete-btn:hover {
+        background: #fecaca;
+    }
+
+/* =========================
+   項目連結
+========================= */
+
+.quick-link-form {
+    width: 100%;
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr auto auto;
+    gap: 8px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+}
+
+    .quick-link-form button {
+        background: #e0f2fe;
+        color: #0369a1;
+        border: none;
+        padding: 9px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+        .quick-link-form button:hover {
+            background: #bae6fd;
+        }
+
+.small-cancel-btn {
+    background: #e5e7eb !important;
+    color: #374151 !important;
+}
+
+    .small-cancel-btn:hover {
+        background: #d1d5db !important;
+    }
+
+.link-list {
+    margin-top: 12px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+}
+
+.link-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+    .link-item:last-child {
+        border-bottom: none;
+    }
+
+.link-item-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.open-link-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 6px 10px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+    .open-link-btn:hover {
+        background: #bfdbfe;
+    }
+
+.no-link-text {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.small-delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+    .small-delete-btn:hover {
+        background: #fecaca;
+    }
+
+/* =========================
+   編輯區
+========================= */
+
+.edit-area {
+    margin-top: 16px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px dashed #93c5fd;
+    border-radius: 14px;
+}
+
+.edit-day-text {
+    background: #eff6ff;
+    color: #1e3a5f;
+    border: 1px solid #bfdbfe;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.edit-button-row {
+    display: flex;
+    gap: 10px;
+}
+
+.save-edit-btn {
+    flex: 1;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+    .save-edit-btn:hover {
+        background: #2563eb;
+    }
+
+/* =========================
+   必買清單
+========================= */
+
+.buy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.buy-card {
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+    .buy-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+
+.no-image {
+    height: 150px;
+    background: #e2e8f0;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.buy-category {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.buy-name {
+    font-size: 17px;
+    font-weight: bold;
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.buy-note {
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+}
+
+/* =========================
+   手機版
+========================= */
+
+@media (max-width: 700px) {
+    .app {
+        margin: 16px auto;
+        padding: 12px;
+    }
+
+    .form-card,
+    .list-card {
+        padding: 18px;
+    }
+
+    .home-title,
+    .list-title {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .add-travel-btn {
+        width: 100%;
+    }
+
+    .date-row,
+    .day-form-grid,
+    .quick-link-form {
+        grid-template-columns: 1fr;
+    }
+
+    .day-add-button-row,
+    .edit-button-row {
+        flex-direction: column;
+    }
+
+    .trip-main-row {
+        flex-direction: column;
+    }
+
+    .trip-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .link-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .link-item-actions {
+        flex-wrap: wrap;
+    }
+}
